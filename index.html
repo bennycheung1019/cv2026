@@ -16,7 +16,8 @@
       <a class="signature" href="#top">Benny<span>Cheung</span></a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#tongling">Film</a>
+        <a href="./websites.html">Websites</a>
+        <a href="#film">Film</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="./resume.html">Résumé</a>
@@ -63,6 +64,7 @@
           <button type="button" data-filter="brand" aria-controls="work-grid" aria-pressed="false">Brand &amp; print</button>
           <button type="button" data-filter="physical" aria-controls="work-grid" aria-pressed="false">Physical design</button>
           <button type="button" data-filter="events" aria-controls="work-grid" aria-pressed="false">Events</button>
+          <button type="button" data-filter="play" aria-controls="work-grid" aria-pressed="false">Toys &amp; play</button>
           <button type="button" data-filter="personal" aria-controls="work-grid" aria-pressed="false">Personal projects</button>
         </div>
         <p class="work-count" data-work-count role="status"></p>
@@ -135,6 +137,18 @@
                 </figure>
               </div>
             </details>
+          </div>
+        </article>
+
+        <article class="project" id="tng-community" data-category="events">
+          <div class="project-image" data-caption="TNG Academy’s first session">
+            <img src="./images/tng-academy-poster.webp" alt="Instructor speaking to a room of attendees at the first TNG Academy session" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Event management</p>
+            <h3>TNG community events</h3>
+            <p>Organising events for Hong Kong’s domestic helper community, from attendee arrivals and check-in to delivering the programme.</p>
+            <a class="text-link" href="#tng-community-case">Read the case study</a>
           </div>
         </article>
 
@@ -211,6 +225,18 @@
           </div>
         </article>
 
+        <article class="project" id="currenc-social" data-category="brand">
+          <div class="project-image archive-image" data-caption="CURRENC Capital and Mint collaboration artwork">
+            <img src="./images/currenc-mint-social.webp" alt="CURRENC Capital and Mint Incorporation collaboration announcement on a dark background with a gold illuminated ring" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Social campaign design</p>
+            <h3>CURRENC Capital × Mint</h3>
+            <p>An AI-assisted social graphic for the September 2026 collaboration announcement, with a layout built for reading in a social feed.</p>
+            <a class="text-link" href="https://www.sec.gov/Archives/edgar/data/1998560/000121390026096936/ea030453301ex99-1.htm">Read the announcement</a>
+          </div>
+        </article>
+
         <article class="project" id="currenc-presentation" data-category="brand">
           <div class="project-image archive-image" data-caption="Corporate presentation cover">
             <img src="./images/currenc-deck-cover.webp" alt="CURRENC investor presentation cover with a skyline inside a curved brand frame" width="1600" height="900" loading="lazy">
@@ -242,25 +268,31 @@
         </article>
 
         <article class="project" id="wallet" data-category="digital brand">
-          <div class="project-image wallet-image">
-            <img src="./images/tng-wallet.webp" alt="TNG Wallet campaign artwork showing the mobile wallet interface and ways to use it" width="505" height="505" loading="lazy">
+          <div class="project-image wallet-image" data-caption="TNG Wallet App Store artwork">
+            <img src="./images/tng-store-cover.webp" alt="Three TNG Wallet App Store designs for cash pickup, bill payments and remittance" width="960" height="690" loading="lazy">
           </div>
           <div class="project-copy">
             <p class="eyebrow">Digital product</p>
             <h3>TNG Wallet</h3>
             <p>Creative direction and UI/UX for a mobile wallet, with a role in its consumer marketing.</p>
             <details>
-              <summary>Project notes</summary>
-              <p>I led creative direction and UI/UX for TNG Wallet and worked with the CEO on marketing. The campaign artwork shows how the product presented everyday payments and cross-border remittance to customers.</p>
-              <p><a href="#tongling">Watch the TongLing commercial</a></p>
+              <summary>Project notes and artwork</summary>
+              <p>I led creative direction and UI/UX for TNG Wallet and worked with the CEO on marketing. The App Store artwork explains three everyday uses of the wallet.</p>
               <div class="project-gallery">
                 <figure>
-                  <div class="project-gallery-image phone-screen">
-                    <img src="./images/tng-payment-menu.webp" alt="TNG Wallet 4.0 payment menu showing scan to pay, payment code, bus pass, bills, transfers and scheduled payments" width="375" height="666" loading="lazy">
-                  </div>
-                  <figcaption>Wallet 4.0 payment menu</figcaption>
+                  <div class="project-gallery-image phone-screen"><img src="./images/tng-store-cash-pickup.webp" alt="App Store artwork for collecting cash at convenience stores and other outlets" width="489" height="1060" loading="lazy"></div>
+                  <figcaption>Convenience-store cash pickup</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image phone-screen"><img src="./images/tng-store-bill-payments.webp" alt="App Store artwork showing the wallet bill-payment interface" width="489" height="1060" loading="lazy"></div>
+                  <figcaption>Bill payments</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image phone-screen"><img src="./images/tng-store-remittance.webp" alt="App Store artwork showing international remittance in TNG Wallet" width="489" height="1060" loading="lazy"></div>
+                  <figcaption>International remittance</figcaption>
                 </figure>
               </div>
+              <p><a href="#film">Watch the TNG Wallet commercials</a></p>
             </details>
           </div>
         </article>
@@ -462,10 +494,10 @@
           <div class="project-copy">
             <p class="eyebrow">Service &amp; interface design</p>
             <h3>Hong Kong Golf &amp; Tennis Academy</h3>
-            <p>Member app, web portal, and kiosk designs for booking sports facilities, rooms, and services.</p>
+            <p>Member booking app, web management tools, tablet sales kit, and a touchscreen kiosk for golf bays and tennis courts.</p>
             <details>
               <summary>Project notes</summary>
-              <p>The member app grouped reservations, training, dining, and wellness in one interface. My portfolio also shows the work across web and a kiosk concept for on-site use.</p>
+              <p>Members could browse facilities and manage bookings from the app. Staff had separate management and sales tools, while members on site could choose a golf bay or court on the kiosk.</p>
               <div class="project-gallery">
                 <figure>
                   <div class="project-gallery-image"><img src="./images/enterprise-design.webp" alt="Academy web and management interfaces shown on a desktop monitor, laptop, tablet, and phone" width="1440" height="810" loading="lazy"></div>
@@ -474,6 +506,22 @@
                 <figure>
                   <div class="project-gallery-image"><img src="./images/hkgta-kiosk.webp" alt="Design drawing and perspective rendering for a white and red touchscreen kiosk" width="1600" height="1006" loading="lazy"></div>
                   <figcaption>Kiosk design concept</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/hkgta-mobile-reservations.webp" alt="Detail of the academy app with a booking calendar, golf training menu and guest room reservations" width="886" height="397" loading="lazy"></div>
+                  <figcaption>Mobile bookings, golf training and guest rooms</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/hkgta-mobile-facilities.webp" alt="Detail of the academy app showing wellness services, restaurants and facilities" width="889" height="486" loading="lazy"></div>
+                  <figcaption>Wellness, dining and facilities</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/hkgta-sales-kit.webp" alt="Tablet interface for membership leads, presentations, enrollment and renewals" width="789" height="739" loading="lazy"></div>
+                  <figcaption>Tablet sales kit</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/hkgta-touchscreen-booking.webp" alt="The wall-mounted kiosk and colour-coded interfaces for selecting golf bays and tennis courts" width="1600" height="900" loading="lazy"></div>
+                  <figcaption>Golf bay and tennis court selection</figcaption>
                 </figure>
               </div>
             </details>
@@ -495,7 +543,7 @@
           </div>
         </article>
 
-        <article class="project" id="playgrounds" data-category="physical">
+        <article class="project" id="playgrounds" data-category="physical play">
           <div class="project-image archive-image">
             <img src="./images/playground-concepts.webp" alt="Playground renderings with a rocket, a ship, and a landscaped play area" width="1600" height="1131" loading="lazy">
           </div>
@@ -510,7 +558,7 @@
           </div>
         </article>
 
-        <article class="project" id="toy-packaging" data-category="brand physical">
+        <article class="project" id="toy-packaging" data-category="brand physical play">
           <div class="project-image archive-image">
             <img src="./images/toy-retail-packaging.webp" alt="Packaging layouts for Grow’n Up ride-on and slide products alongside Crayola easel artwork and a boxed easel" width="1600" height="1131" loading="lazy">
           </div>
@@ -540,17 +588,108 @@
           </div>
         </article>
 
-        <article class="project" id="toy-concepts" data-category="physical">
-          <div class="project-image toy-image">
-            <img src="./images/ride-on-toys.webp" alt="Two red ride-on toy concepts with large yellow wheels illustrated in use" width="490" height="316" loading="lazy">
+        <article class="project" id="toy-concepts" data-category="physical play">
+          <div class="project-image toy-image" data-caption="Fire engine and police ride-ons">
+            <img src="./images/toy-ride-on-range.webp" alt="Red fire-engine and blue police-car ride-on toy designs" width="1046" height="481" loading="lazy">
           </div>
           <div class="project-copy">
             <p class="eyebrow">Product design</p>
-            <h3>Ride-on toy concepts</h3>
-            <p>Children’s ride-on concepts from my product design portfolio.</p>
+            <h3>Children’s ride-ons and play products</h3>
+            <p>Children’s trikes, vehicle-themed ride-ons, a play easel, and an outdoor swing and slide set.</p>
             <details>
               <summary>Project notes</summary>
-              <p>This early work shows the product at child scale. My work in the toy industry also included product and packaging design from concept through production.</p>
+              <p>The archive shows the range from small ride-on vehicles to larger outdoor play equipment, with several pieces shown in use.</p>
+              <div class="project-gallery">
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/ride-on-toys.webp" alt="Two red trikes with yellow wheels illustrated in use" width="490" height="316" loading="lazy"></div>
+                  <figcaption>Children’s trike designs</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/toy-outdoor-play-set.webp" alt="Children using the swings and slide on a brightly coloured outdoor play set" width="820" height="582" loading="lazy"></div>
+                  <figcaption>Outdoor swing and slide set</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/toy-construction-easel.webp" alt="A yellow construction ride-on with a front scoop beside a green frog-shaped activity easel" width="885" height="627" loading="lazy"></div>
+                  <figcaption>Construction ride-on and play easel</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" id="character-stationery" data-category="brand physical play">
+          <div class="project-image archive-image" data-caption="Character stationery and activity-set designs">
+            <img src="./images/toy-stationery-designs.webp" alt="Character-themed pencil cases, backpacks, art kits, and a pen holder from the design archive" width="1680" height="694" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Licensed product design</p>
+            <h3>Character stationery and activity sets</h3>
+            <p>Children’s art kits, pencil sets, backpacks, and character accessories from my early product design portfolio.</p>
+            <details>
+              <summary>Project notes</summary>
+              <p>The archive shows character artwork across individual products, kits, and finished retail displays.</p>
+              <div class="project-gallery">
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/toy-stationery-retail.webp" alt="Retail displays of finished licensed character stationery, art kits and activity products" width="1680" height="308" loading="lazy"></div>
+                  <figcaption>Finished products on display</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" id="citybus-terminal" data-category="digital physical brand">
+          <div class="project-image archive-image" data-caption="TNG Wallet Bus Pass and Citybus fare terminal">
+            <img src="./images/citybus-wallet-terminal.webp" alt="A phone showing the TNG Wallet Bus Pass beside a blue Citybus fare terminal" width="1440" height="753" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Transit payment design</p>
+            <h3>Citybus payment terminal</h3>
+            <p>TNG Creative Team work showing how the mobile bus pass, fare screen, and reader signage fit together at boarding.</p>
+            <details>
+              <summary>View terminal artwork</summary>
+              <div class="project-gallery">
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/citybus-contactless-terminal.webp" alt="A sample TNG contactless card being held beside a Citybus fare reader" width="1440" height="597" loading="lazy"></div>
+                  <figcaption>Contactless payment mockup</figcaption>
+                </figure>
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/citybus-reader-decal.webp" alt="TNG and Global E-Money Alliance decal design for the terminal" width="925" height="431" loading="lazy"></div>
+                  <figcaption>Reader decal</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" id="tng-sim" data-category="brand physical">
+          <div class="project-image archive-image" data-caption="Archived TNG SIM packaging mockup">
+            <img src="./images/tng-sim-packaging.webp" alt="Colourful SPare SIM packaging artwork featuring the TNG logo and illustrated figures" width="1280" height="887" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Packaging design</p>
+            <h3>TNG SIM card packaging</h3>
+            <p>An archived TNG Creative Team mockup that brings the SIM plan, product name, and partner branding into a single pack design.</p>
+          </div>
+        </article>
+
+        <article class="project" id="time-out-cafe" data-category="brand physical">
+          <div class="project-image archive-image" data-caption="Time Out Café set menu">
+            <img src="./images/time-out-menu-cover.webp" alt="Time Out Café set menu spread with food photography and two menu panels" width="1300" height="920" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Hospitality print design</p>
+            <h3>Time Out Café menus</h3>
+            <p>Menu design from the Creative Team archive, using a consistent typographic layout across several set menus.</p>
+            <details>
+              <summary>View the menu spread</summary>
+              <div class="project-gallery">
+                <figure>
+                  <div class="project-gallery-image"><img src="./images/time-out-menu-inside.webp" alt="Three Time Out Café menu panels laid out across a wood-grain background" width="1300" height="920" loading="lazy"></div>
+                  <figcaption>Interior menu spread</figcaption>
+                </figure>
+              </div>
+              <p><a href="#office">See the café at the Wall Street Factory</a></p>
             </details>
           </div>
         </article>
@@ -576,50 +715,63 @@
             </details>
           </div>
         </article>
+      </div>
+    </section>
 
-        <article class="project" id="monster-hotel" data-category="digital personal">
-          <div class="project-image archive-image interface-image">
-            <img src="./images/monster-hotel-board.webp" alt="The Monster Hotel prototype showing a six-room grid, arriving guests, and the nightly forecast" width="1400" height="788" loading="lazy">
+    <section class="case-section" id="tng-community-case" aria-labelledby="tng-community-title">
+      <div class="section frame">
+        <div class="case-intro">
+          <div class="section-head">
+            <p class="eyebrow">Event management case study</p>
+            <h2 id="tng-community-title">TNG community events</h2>
+            <p>In-person programmes for Hong Kong’s domestic helper community.</p>
           </div>
-          <div class="project-copy">
-            <p class="eyebrow">Personal game prototype</p>
-            <h3>Monster Hotel: Living Engine</h3>
-            <p>A Godot strategy prototype where placing monster guests in adjacent rooms creates a resource chain.</p>
-            <details>
-              <summary>Project notes</summary>
-              <p>Players drag guests into six rooms and use the nightly forecast to see how their placement affects production. VIP requests and upgrades change the best layout during a seven-night run.</p>
-              <div class="project-gallery">
-                <figure>
-                  <div class="project-gallery-image"><img src="./images/monster-hotel-upgrades.webp" alt="Upgrade choices at the end of the first night, including Hidden Corridors and Guest Scout" width="1400" height="788" loading="lazy"></div>
-                  <figcaption>Nightly upgrade choices</figcaption>
-                </figure>
-              </div>
-            </details>
+          <div class="case-notes">
+            <h3>From the queue to the classroom</h3>
+            <p>My work included organising and managing these events. That included welcoming attendees, keeping queues moving through check-in, and delivering the programme inside the venue.</p>
+            <p>The first TNG Academy session pairs a classroom presentation with hands-on activities. Two event clips show the turnout and the work involved in getting attendees from the entrance into the venue.</p>
           </div>
-        </article>
+        </div>
+        <div class="community-film-grid">
+          <figure class="film-player">
+            <video controls playsinline preload="none" width="1280" height="720" poster="./images/tng-academy-poster.webp" aria-label="First TNG Academy session">
+              <source src="./media/tng-academy-first-session.mp4" type="video/mp4">
+              <a href="./media/tng-academy-first-session.mp4">Open the TNG Academy film</a>
+            </video>
+            <figcaption>TNG Academy’s first session</figcaption>
+          </figure>
+          <figure class="film-player portrait-film">
+            <video controls playsinline preload="none" width="480" height="848" poster="./images/tng-arrivals-poster.webp" aria-label="Attendees arriving at a TNG community event">
+              <source src="./media/tng-community-arrivals.mp4" type="video/mp4">
+              <a href="./media/tng-community-arrivals.mp4">Open the attendee arrivals clip</a>
+            </video>
+            <figcaption>Attendee arrivals</figcaption>
+          </figure>
+          <figure class="film-player portrait-film">
+            <video controls playsinline preload="none" width="480" height="848" poster="./images/tng-check-in-poster.webp" aria-label="The queue and check-in at a TNG community event">
+              <source src="./media/tng-community-check-in.mp4" type="video/mp4">
+              <a href="./media/tng-community-check-in.mp4">Open the queue and check-in clip</a>
+            </video>
+            <figcaption>Queue and check-in</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-        <article class="project" id="gear-guide" data-category="digital personal">
-          <a class="project-image guide-preview" href="https://bennycheung1019.github.io/wowforever/" aria-label="Open the WoW Forever gear guide">
-            <div class="guide-panel" lang="zh-Hant" aria-hidden="true">
-              <span class="guide-category">WOW FOREVER</span>
-              <span class="guide-title">德魯伊裝備手冊</span>
-              <div class="guide-tabs"><span>全部副本</span><span>貓德 DPS</span><span>恢復德</span></div>
-              <div class="guide-row"><span>○</span><span>木喉外套</span><span>黑喉要塞</span></div>
-              <div class="guide-row"><span>○</span><span>黎明護甲</span><span>厄運之槌</span></div>
-              <div class="guide-row"><span>○</span><span>瘟疫犬護腿</span><span>斯坦索姆</span></div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <p class="eyebrow">Personal web tool</p>
-            <h3>WoW Forever gear guide</h3>
-            <p>A Traditional Chinese equipment guide and collection tracker designed for use alongside the game.</p>
-            <details>
-              <summary>Project notes</summary>
-              <p>Players can filter by specialisation or dungeon, compare gear by slot, and track collected pieces and set progress. Progress is stored in the browser and can be exported or restored.</p>
-              <p><a href="https://bennycheung1019.github.io/wowforever/">Open the gear guide</a></p>
-            </details>
-          </div>
-        </article>
+    <section class="film-section" id="film" aria-labelledby="wallet-film-title">
+      <div class="section frame film-grid">
+        <div class="section-head">
+          <p class="eyebrow">Commercial direction</p>
+          <h2 id="wallet-film-title">TNG Wallet in 77 seconds</h2>
+          <p>I directed this commercial, which shows how customers use the wallet for everyday transactions at convenience stores.</p>
+        </div>
+        <figure class="film-player">
+          <video controls playsinline preload="none" width="1280" height="720" poster="./images/tng-wallet-77-poster.webp" aria-labelledby="wallet-film-title" aria-describedby="wallet-film-credit">
+            <source src="./media/tng-wallet-77.mp4" type="video/mp4">
+            <a href="./media/tng-wallet-77.mp4">Open the 77-second TNG Wallet commercial</a>
+          </video>
+          <figcaption id="wallet-film-credit">Directed by Benny Cheung</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -627,7 +779,7 @@
       <div class="section frame film-grid">
         <div class="section-head">
           <p class="eyebrow">From the TNG archive</p>
-          <h2 id="tongling-title">TNG Wallet commercial</h2>
+          <h2 id="tongling-title">TongLing campaign</h2>
           <p>TongLing presents the wallet’s everyday uses, from cross-border transfers and bill payments to cash services at convenience stores.</p>
         </div>
         <figure class="film-player">

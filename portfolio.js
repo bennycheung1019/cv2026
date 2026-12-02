@@ -1,32 +1,36 @@
 const toolbar = document.querySelector('[data-work-toolbar]');
-const cards = [...document.querySelectorAll('.project[data-category]')];
-const filterButtons = [...toolbar.querySelectorAll('[data-filter]')];
-const count = toolbar.querySelector('[data-work-count]');
+const cards = [...document.querySelectorAll('.project')];
 
-function selectFilter(category) {
-  let visible = 0;
-  for (const card of cards) {
-    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category);
-    if (!card.hidden) visible += 1;
+if (toolbar) {
+  const filterCards = cards.filter(card => card.hasAttribute('data-category'));
+  const filterButtons = [...toolbar.querySelectorAll('[data-filter]')];
+  const count = toolbar.querySelector('[data-work-count]');
+
+  function selectFilter(category) {
+    let visible = 0;
+    for (const card of filterCards) {
+      card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category);
+      if (!card.hidden) visible += 1;
+    }
+    for (const button of filterButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    }
+    count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
   }
+
   for (const button of filterButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    button.addEventListener('click', () => selectFilter(button.dataset.filter));
   }
-  count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
-}
+  selectFilter('all');
+  toolbar.hidden = false;
 
-for (const button of filterButtons) {
-  button.addEventListener('click', () => selectFilter(button.dataset.filter));
-}
-selectFilter('all');
-toolbar.hidden = false;
-
-for (const link of document.querySelectorAll('a[href^="#"]')) {
-  const destination = document.getElementById(link.hash.slice(1));
-  if (destination?.matches('.project')) {
-    link.addEventListener('click', () => {
-      if (destination.hidden) selectFilter('all');
-    });
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    const destination = document.getElementById(link.hash.slice(1));
+    if (destination?.matches('.project')) {
+      link.addEventListener('click', () => {
+        if (destination.hidden) selectFilter('all');
+      });
+    }
   }
 }
 
