@@ -21,10 +21,14 @@ for (const button of filterButtons) {
 selectFilter('all');
 toolbar.hidden = false;
 
-// Links from the masthead still reach their project after filtering.
-document.querySelector('.hero-figure a[href="#expo"]').addEventListener('click', () => {
-  if (document.getElementById('expo').hidden) selectFilter('all');
-});
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const destination = document.getElementById(link.hash.slice(1));
+  if (destination?.matches('.project')) {
+    link.addEventListener('click', () => {
+      if (destination.hidden) selectFilter('all');
+    });
+  }
+}
 
 const viewer = document.querySelector('.image-viewer');
 const viewerImage = viewer.querySelector('img');
@@ -50,14 +54,19 @@ if (typeof viewer.showModal === 'function') {
     const projectImages = [...card.querySelectorAll('.project-image img, .project-gallery-image img')];
     const projectGallery = projectImages.map(image => ({
       image,
-      caption: image.closest('figure')?.querySelector('figcaption')?.textContent || 'Project overview'
+      caption: image.parentElement.dataset.caption || image.closest('figure')?.querySelector('figcaption')?.textContent || 'Project overview'
     }));
     projectGallery.forEach(({ image, caption }, index) => {
       const button = document.createElement('button');
       button.className = 'view-image';
       button.type = 'button';
-      button.textContent = 'View image';
-      button.setAttribute('aria-label', `View image: ${index === 0 ? title : caption}`);
+      if (index === 0 && projectGallery.length > 1) {
+        button.textContent = `View gallery (${projectGallery.length})`;
+        button.setAttribute('aria-label', `View gallery: ${title}, ${projectGallery.length} images`);
+      } else {
+        button.textContent = 'View image';
+        button.setAttribute('aria-label', `View image: ${index === 0 ? title : caption}`);
+      }
       image.parentElement.appendChild(button);
       button.addEventListener('click', () => {
         gallery = projectGallery;
@@ -70,6 +79,11 @@ if (typeof viewer.showModal === 'function') {
   }
   viewerNav.querySelector('[data-image-prev]').addEventListener('click', () => showImage(currentImage - 1));
   viewerNav.querySelector('[data-image-next]').addEventListener('click', () => showImage(currentImage + 1));
+  viewer.addEventListener('keydown', event => {
+    if (gallery.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showImage(currentImage + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
   viewer.addEventListener('close', () => {
     viewerImage.removeAttribute('src');
     viewerImage.alt = '';

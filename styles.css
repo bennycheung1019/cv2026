@@ -43,7 +43,7 @@ h1,h2,h3 { font-weight: 500; line-height: 1.04; }
 .intro .button { margin-top: 1.7rem; }
 .hero-figure { display: grid; grid-template-rows: 1fr auto; min-width: 0; align-self: stretch; margin-block: .2rem .05rem; }
 .hero-image { min-height: 21rem; overflow: hidden; background: #303030; position: relative; isolation: isolate; }
-.hero-image img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 50%; filter: grayscale(100%) brightness(.8) contrast(1.1); }
+.hero-image img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 50%; }
 .hero-image::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff26; background: linear-gradient(180deg, transparent 70%, #15151533); pointer-events: none; }
 .hero-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; border-top: 1px solid var(--dark-line); padding-top: .65rem; margin-top: .65rem; font-size: .79rem; color: #bebeba; }
 .hero-figure figcaption a { text-decoration-color: #747471; }
