@@ -1,5 +1,7 @@
 # Benny Cheung portfolio and résumé
 
-Open `index.html` to browse the portfolio or `resume.html` to view and print the résumé. Portfolio images are in `images/` and the TNG Wallet commercial is in `media/`.
+Open `index.html` for the executive interview presentation. Select **Start presentation** to navigate the seven chapters with the Previous and Next buttons, the left and right arrow keys, or Page Up and Page Down. Select **Exit** or press Escape to leave presentation controls.
 
-This is a static site. GitHub Pages serves the root of the `main` branch. All site routes and assets use relative links so the website also works under the repository name.
+The **EN** and **繁中** links switch between English and Traditional Chinese. `portfolio.html` contains the project archive and films, `websites.html` links to the eight published sites, and `resume.html` is printable.
+
+GitHub Pages serves the root of the `main` branch. All internal routes and assets use relative links.

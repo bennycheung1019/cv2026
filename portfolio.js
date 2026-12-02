@@ -1,3 +1,4 @@
+const isTraditionalChinese = document.documentElement.lang.startsWith("zh-Hant");
 const toolbar = document.querySelector('[data-work-toolbar]');
 const cards = [...document.querySelectorAll('.project')];
 
@@ -15,7 +16,9 @@ if (toolbar) {
     for (const button of filterButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === category));
     }
-    count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    count.textContent = isTraditionalChinese
+      ? `${visible} 個項目`
+      : `${visible} ${visible === 1 ? 'project' : 'projects'}`;
   }
 
   for (const button of filterButtons) {
@@ -48,28 +51,31 @@ function showImage(index) {
   viewerImage.src = image.currentSrc || image.src;
   viewerImage.alt = image.alt;
   viewerCaption.textContent = gallery.length > 1
-    ? `${caption} (${currentImage + 1} of ${gallery.length})`
+    ? `${caption} (${currentImage + 1} / ${gallery.length})`
     : caption;
 }
 
 if (typeof viewer.showModal === 'function') {
   for (const card of cards) {
-    const title = card.querySelector('h3').textContent;
+    const title = card.querySelector('h2, h3').textContent;
     const projectImages = [...card.querySelectorAll('.project-image img, .project-gallery-image img')];
     const projectGallery = projectImages.map(image => ({
       image,
-      caption: image.parentElement.dataset.caption || image.closest('figure')?.querySelector('figcaption')?.textContent || 'Project overview'
+      caption: image.parentElement.dataset.caption || image.closest('figure')?.querySelector('figcaption')?.textContent || (isTraditionalChinese ? '項目概覽' : 'Project overview')
     }));
     projectGallery.forEach(({ image, caption }, index) => {
       const button = document.createElement('button');
       button.className = 'view-image';
       button.type = 'button';
       if (index === 0 && projectGallery.length > 1) {
-        button.textContent = `View gallery (${projectGallery.length})`;
-        button.setAttribute('aria-label', `View gallery: ${title}, ${projectGallery.length} images`);
+        button.textContent = isTraditionalChinese ? `查看圖集（${projectGallery.length}）` : `View gallery (${projectGallery.length})`;
+        button.setAttribute('aria-label', isTraditionalChinese
+          ? `查看圖集：${title}，${projectGallery.length} 張圖片`
+          : `View gallery: ${title}, ${projectGallery.length} images`);
       } else {
-        button.textContent = 'View image';
-        button.setAttribute('aria-label', `View image: ${index === 0 ? title : caption}`);
+        const imageLabel = index === 0 ? title : caption;
+        button.textContent = isTraditionalChinese ? '查看圖片' : 'View image';
+        button.setAttribute('aria-label', isTraditionalChinese ? `查看圖片：${imageLabel}` : `View image: ${imageLabel}`);
       }
       image.parentElement.appendChild(button);
       button.addEventListener('click', () => {
