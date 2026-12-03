@@ -90,14 +90,38 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .chapter + .chapter { border-top: 1px solid var(--presentation-line); }
 .chapter-hero, .chapter-dark { color: #f8f8f6; background: #191919; }
 .chapter-hero, .chapter-close { min-height: calc(100svh - var(--shell-height)); }
+.chapter-hero { overflow: clip; }
 .chapter-dark + .chapter, .chapter + .chapter-dark { border-color: #51514f; }
 .chapter-career, .chapter-events { background: #eeeee9; }
 
-.hero-layout, .chapter-split, .close-layout {
+.chapter-split, .close-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
   align-items: center;
   gap: clamp(2.25rem, 6vw, 7rem);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  grid-template-areas: "identity portrait" "content portrait";
+  gap: .75rem clamp(1.25rem, 3.2vw, 3.5rem);
+}
+
+.hero-identity { grid-area: identity; align-self: end; }
+.hero-content { grid-area: content; align-self: start; }
+.hero-picture {
+  grid-area: portrait;
+  align-self: center;
+  min-width: 0;
+  inline-size: calc(100% + clamp(2rem, 5.5vw, 5.5rem));
+  margin-inline-start: -.7rem;
+}
+
+.hero-picture img {
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent),
+              linear-gradient(180deg, transparent, #000 4.5%, #000 88%, transparent);
+  mask-composite: intersect;
 }
 
 .deck-label {
@@ -114,8 +138,8 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .chapter-dark .deck-label, .chapter-hero .deck-label { color: #c6c6bf; }
 
 .hero-identity h1 {
-  margin: .18em 0 .2em -.065em;
-  font-size: clamp(4.7rem, 10vw, 10.9rem);
+  margin: .15em 0 .18em -.065em;
+  font-size: clamp(4.7rem, 9.15vw, 10rem);
   font-weight: 500;
   letter-spacing: -.08em;
   line-height: .88;
@@ -124,13 +148,37 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .hero-identity h1 span { font-weight: 350; color: #cfcfca; }
 .hero-role { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 550; }
 .hero-statement {
-  max-width: 31ch;
-  margin-top: .9rem;
+  max-width: 43ch;
   color: #deded8;
   font-size: clamp(1rem, 1.4vw, 1.21rem);
 }
 
+.hero-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.4vw, 1rem);
+  margin-top: 1.25rem;
+}
+
+.hero-proof > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: .3rem;
+  padding-top: .56rem;
+  border-top: 1px solid #64645f;
+}
+
+.hero-proof dt { color: #c6c6bf; font-size: .875rem; line-height: 1.32; }
+.hero-proof dd {
+  font-size: clamp(1.7rem, 2.55vw, 2.75rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
 .deck-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.35rem; margin-top: 1.9rem; }
+.hero-content .deck-actions { gap: .65rem 1rem; margin-top: 1.35rem; }
 .deck-button {
   display: inline-flex;
   min-height: 3rem;
@@ -148,7 +196,7 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .deck-text-link { font-weight: 650; text-decoration-color: #92928c; }
 .deck-text-link:hover { text-decoration-color: currentColor; }
 
-.hero-picture figcaption, .chapter-picture figcaption {
+.chapter-picture figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -434,6 +482,8 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .deck-buttons [data-slide-exit] { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-picture img { animation: leadership-appear .4s ease-out both; }
+
   .chapter-leadership:target .team-chart,
   .chapter-workflow:target .management-flow,
   .chapter-philosophy:target .philosophy-copy,
@@ -473,10 +523,15 @@ html:has(.presentation-page) { scroll-behavior: auto; }
   .shell-nav a { font-size: .875rem; }
 
   .chapter { min-height: auto; padding-block: clamp(2.6rem, 10vw, 4.5rem); }
-  .hero-layout, .chapter-split, .chapter-product .chapter-split, .chapter-business .chapter-split,
+  .chapter-split, .chapter-product .chapter-split, .chapter-business .chapter-split,
   .close-layout, .career-layout, .leadership-layout, .philosophy-layout { grid-template-columns: 1fr; gap: 1.9rem; }
-  .hero-layout { gap: 1.8rem; }
-  .hero-identity h1 { font-size: clamp(4.5rem, 15vw, 7rem); }
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "identity" "portrait" "content";
+    gap: .75rem;
+  }
+  .hero-picture { inline-size: min(calc(100% + 1.5rem), 36rem); margin-inline: 0; justify-self: center; }
+  .hero-identity h1 { font-size: clamp(3.55rem, 14vw, 6.45rem); }
   :lang(zh-Hant) .chapter-leadership .chapter-heading h2 { font-size: clamp(2.05rem, 8.9vw, 2.75rem); }
   .chapter-product .chapter-heading { grid-row: 1; }
   .career-line li { grid-template-columns: 6.5rem 1fr; }
