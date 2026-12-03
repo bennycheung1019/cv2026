@@ -140,12 +140,12 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 // Preserve bookmarks to projects and films from the original homepage.
 const fragment = window.location.hash.slice(1);
 const archiveAnchors = new Set([
-  'work', 'currenc-brand', 'expo', 'tng-community', 'office', 'currenc-marketsite',
+  'work', 'currenc-brand', 'expo', 'tng-community', 'office',
   'currenc-social', 'currenc-presentation', 'wallet', 'money-usa', 'money-europe',
   'money-asia', 'press-launch', 'tng-retail', 'tng-exhibition-concepts', 'gift-set',
   'brochure', 'enterprise', 'job-app', 'playgrounds', 'toy-packaging', 'minibus',
   'toy-concepts', 'character-stationery', 'citybus-terminal', 'tng-sim', 'time-out-cafe',
-  'closerice', 'tng-taxi', 'tng-community-case', 'film', 'tongling'
+  'tng-taxi', 'tng-community-case', 'film', 'tongling'
 ]);
 if (archiveAnchors.has(fragment)) {
   const archive = document.querySelector('.shell-nav a[href^="./portfolio"]');
