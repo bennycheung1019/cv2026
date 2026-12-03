@@ -150,6 +150,7 @@
     for (const item of slide.notes || []) {
       const pair = node('div');
       pair.append(node('dt', '', item.label), node('dd', '', item.value));
+      if (item.content) pair.lastChild.append(item.content.cloneNode(true));
       notes.append(pair);
     }
     // Keep a stable empty row so the image row receives all available space.
@@ -324,7 +325,9 @@
     contact.append(node('p', '', t('Creative direction, technical fluency and commercial ownership.', '結合創意領導、技術理解及商業管理經驗。')));
     contact.append(document.querySelector('.close-details').cloneNode(true));
     find('about').content = contact;
-    find('about').notes = [note('Connect', '聯絡', 'linkedin.com/in/bennycheung1019', 'linkedin.com/in/bennycheung1019')];
+    const contactLinks = document.querySelector('#contact .contact-links');
+    find('about').notes = contactLinks ? [{label: t('Contact · Hong Kong', '聯絡 · 香港'), content: contactLinks}]
+      : [note('Connect', '聯絡', 'linkedin.com/in/bennycheung1019', 'linkedin.com/in/bennycheung1019')];
     return deck;
   }
 
@@ -354,9 +357,11 @@
     start?.addEventListener('click', event => { event.preventDefault(); open(deck, 0, start); });
     const screenshot = captureControl();
     screenshot.dataset.captureStart = '';
-    const corner = node('footer', 'capture-corner');
+    const footer = document.querySelector('.site-contact-inner');
+    const corner = node('div', 'capture-corner');
     corner.append(screenshot);
-    document.querySelector('main.presentation').after(corner);
+    if (footer) footer.append(corner);
+    else document.querySelector('main.presentation').after(corner);
     screenshot.addEventListener('click', () => open(deck, 0, screenshot, true));
     if (params.get('present') === '1') {
       const index = deck.findIndex(slide => requestedKey ? slide.key === requestedKey : slide.id === fragment);

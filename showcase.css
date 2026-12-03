@@ -17,6 +17,7 @@
   padding: .15rem clamp(.75rem, 3vw, 2rem);
   background: #191919;
 }
+.site-contact-footer .capture-corner { padding: 0; background: none; }
 
 .capture-control {
   display: grid;
@@ -168,6 +169,7 @@ body:has(.showcase-dialog[open]) { overflow: hidden; }
 .showcase-contact dt { font-size: 16px; color: #c7c7c0; margin-bottom: 7px; }
 .showcase-contact dd { font-size: 23px; line-height: 1.4; }
 .showcase-contact a { font-size: 22px; }
+.showcase-notes .contact-links { font-size: inherit; }
 .showcase-leadership { display: flex; align-items: center; justify-content: center; width: 100%; }
 .showcase-leadership .team-chart { width: 700px; margin: 0; }
 .showcase-leadership .team-chart > figcaption { display: none; }

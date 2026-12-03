@@ -173,6 +173,36 @@ summary:hover { text-decoration: underline; }
 .resume-masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.2rem; padding-bottom: 1.45rem; border-bottom: 1px solid var(--ink); }
 .resume-masthead .eyebrow { color: var(--muted); }
 .resume-masthead .eyebrow span { margin-inline: .35rem; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.2rem;
+  font-size: .9rem;
+  font-style: normal;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contact-links li { min-width: 0; }
+.contact-links a { overflow-wrap: anywhere; text-decoration-color: currentColor; }
+.contact-links a:hover { text-decoration-thickness: 2px; }
+.contact-section, .site-contact-footer { background: #191919; color: var(--light); }
+.contact-section-inner { border-top: 1px solid #62625b; padding-block: clamp(2rem, 5vw, 4.5rem); }
+.contact-section h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); margin-bottom: .75rem; }
+.contact-section address, .site-contact-footer address { font-style: normal; }
+.contact-section address > span, .site-contact-footer address > span {
+  display: block;
+  margin-bottom: .45rem;
+  color: #c6c6bf;
+  font-size: .875rem;
+}
+.site-contact-footer { border-top: 1px solid var(--dark-line); }
+.site-contact-inner { display: flex; justify-content: space-between; align-items: end; gap: .5rem; padding-block: 1.25rem; }
+.site-contact-inner address { min-width: 0; }
+.resume-contact { margin-top: .65rem; }
+@media (max-width: 540px) {
+  .contact-links a { display: inline-flex; align-items: center; min-height: 1.75rem; }
+}
 .resume h1 { margin: .6rem 0 .5rem; font-size: clamp(2.9rem, 8vw, 6.5rem); font-weight: 400; letter-spacing: -.08em; }
 .resume-role { font-size: clamp(1.06rem, 2.2vw, 1.5rem); }
 .resume-print { cursor: pointer; border-color: var(--ink); background: transparent; color: var(--ink); font-family: inherit; }
@@ -213,6 +243,9 @@ summary:hover { text-decoration: underline; }
   .resume-masthead .eyebrow { font-size: 8pt; }
   .resume h1 { font-size: 32pt; margin-block: 1mm; }
   .resume-role { font-size: 12pt; }
+  .resume-page .site-contact-footer { display: none; }
+  .resume-contact { margin-top: 1mm; }
+  .resume-contact .contact-links { font-size: 8pt; gap: 1mm 3mm; }
   .resume-summary { font-size: 10pt; margin-block: 3mm 5mm; }
   .resume-grid { grid-template-columns: 64fr 36fr; gap: 8mm; }
   .resume-section + .resume-section { margin-top: 4.5mm; }
