@@ -461,9 +461,9 @@ html:has(.presentation-page) { scroll-behavior: auto; }
   }
 }
 
-.chapter-product .chapter-split { grid-template-columns: minmax(0, .98fr) minmax(0, 1fr); }
-.product-picture { max-width: 34rem; }
-.product-picture img { background: #e7e7e4; }
+.chapter-product .chapter-split { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); }
+.chapter-product .deck-actions { margin-top: 1.35rem; }
+.product-picture img { aspect-ratio: 40 / 17; object-fit: cover; }
 .presentation-deck img { aspect-ratio: 16 / 9; object-fit: contain; background: #f8f8f5; }
 
 .event-stories {

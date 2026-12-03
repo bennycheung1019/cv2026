@@ -263,11 +263,6 @@
       note('My role', '我的工作', 'Creative strategy and production for corporate and investor communications.', '統籌企業及投資者傳訊的創意策略與製作。'),
       note('Scope', '範圍', 'Brand, digital products and campaigns across markets.', '涵蓋品牌、數碼產品及跨市場推廣。')
     ];
-    find('product').media = [
-      asset('tng-store-cash-pickup', 'Cash pickup', '現金提取', 489, 1060),
-      asset('tng-store-bill-payments', 'Bill payments', '繳費服務', 489, 1060),
-      asset('tng-store-remittance', 'International remittance', '國際匯款', 489, 1060)
-    ];
     find('product').notes = [
       note('Purpose', '目的', 'Explain everyday wallet services through clear product design.', '透過清晰的產品設計，介紹電子錢包的日常用途。'),
       note('My role', '我的工作', 'Creative direction and UI/UX for TNG Wallet.', '帶領 TNG Wallet 的創意方向及 UI/UX 設計。'),
