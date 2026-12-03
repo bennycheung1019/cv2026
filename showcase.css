@@ -83,6 +83,7 @@ body:has(.showcase-dialog[open]) { overflow: hidden; }
   line-height: 1.4;
 }
 .showcase-stage.is-dark { color: #f5f5f3; background: #191919; }
+.showcase-stage:focus { outline: none; }
 .showcase-heading { text-align: center; }
 .showcase-label { margin: 0 0 8px; color: #62625c; font-size: 15px; font-weight: 650; letter-spacing: .09em; line-height: 1.35; }
 .is-dark .showcase-label { color: #c7c7c0; }

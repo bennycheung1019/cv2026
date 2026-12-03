@@ -172,7 +172,7 @@
     trigger = source || document.activeElement;
     dialog.showModal();
     render(Math.max(0, index));
-    setCapture(capturing, !capturing);
+    setCapture(capturing, Boolean(source?.matches('[data-capture-start]')));
   }
 
   function finish() {
