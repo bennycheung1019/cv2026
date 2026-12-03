@@ -148,12 +148,6 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .deck-text-link { font-weight: 650; text-decoration-color: #92928c; }
 .deck-text-link:hover { text-decoration-color: currentColor; }
 
-.hero-picture img {
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-  object-position: 52% center;
-}
-
 .hero-picture figcaption, .chapter-picture figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -306,7 +300,6 @@ html:has(.presentation-page) { scroll-behavior: auto; }
   .close-layout, .career-layout { grid-template-columns: 1fr; gap: 1.9rem; }
   .hero-layout { gap: 1.8rem; }
   .hero-identity h1 { font-size: clamp(4.5rem, 15vw, 7rem); }
-  .hero-picture img { aspect-ratio: 16 / 10; }
   .chapter-product .chapter-heading { grid-row: 1; }
   .career-line li { grid-template-columns: 6.5rem 1fr; }
   .business-metrics { gap: 1.1rem; }
