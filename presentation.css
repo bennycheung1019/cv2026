@@ -232,6 +232,37 @@ html:has(.presentation-page) { scroll-behavior: auto; }
 .chapter-dark .chapter-heading > p:not(.deck-label) { color: #deded8; }
 .chapter-heading > .deck-text-link { display: inline-block; margin-top: 1.35rem; }
 
+.featured-wallet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  grid-template-areas: "heading artwork" "details artwork";
+  gap: 1.3rem clamp(2rem, 5vw, 5rem);
+}
+
+.featured-wallet-heading { grid-area: heading; align-self: end; }
+.featured-wallet-details { grid-area: details; align-self: start; }
+.featured-wallet-artwork { grid-area: artwork; align-self: center; }
+.featured-wallet-artwork img { border: 1px solid var(--presentation-line); }
+
+.featured-wallet-facts > div { padding-top: .8rem; border-top: 1px solid var(--presentation-line); }
+.featured-wallet-facts > div + div { margin-top: 1.1rem; }
+.featured-wallet-facts dt { margin-bottom: .2rem; font-weight: 650; }
+.featured-wallet-facts dd { color: #474743; }
+
+.featured-wallet-result { display: grid; justify-items: start; gap: .25rem; }
+.featured-wallet-result strong {
+  color: var(--ink);
+  font-size: clamp(2.55rem, 4.15vw, 4.65rem);
+  font-weight: 450;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.06em;
+  line-height: 1.08;
+}
+.featured-wallet-result a { font-size: .875rem; }
+
+.featured-wallet-link { margin-top: 1.2rem; background: #191919; color: #f8f8f6; }
+.featured-wallet-link:hover { background: #3c3c39; }
+
 .career-layout {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -532,6 +563,7 @@ html:has(.presentation-page) { scroll-behavior: auto; }
   }
   .hero-picture { inline-size: min(calc(100% + 1.5rem), 36rem); margin-inline: 0; justify-self: center; }
   .hero-identity h1 { font-size: clamp(3.55rem, 14vw, 6.45rem); }
+  .featured-wallet-layout { grid-template-columns: 1fr; grid-template-areas: "heading" "artwork" "details"; }
   :lang(zh-Hant) .chapter-leadership .chapter-heading h2 { font-size: clamp(2.05rem, 8.9vw, 2.75rem); }
   .chapter-product .chapter-heading { grid-row: 1; }
   .career-line li { grid-template-columns: 6.5rem 1fr; }
