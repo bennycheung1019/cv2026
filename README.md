@@ -4,7 +4,7 @@ Open `index.html` for the executive interview presentation. Select **Start prese
 
 The presentation now uses a fitted 16:9 canvas, with titles above the artwork and short notes below. Exhibition and community events have separate detail pages. Team structure, the vertical management workflow and leadership philosophy are also included.
 
-Select **Screenshot mode** or press **S** to hide surrounding controls. The slide retains its project title and Benny Cheung attribution. Press **S** or **Escape** to restore controls; Escape again or **Exit** closes the presentation. Home and End jump to the first and last slide. Narrow mobile screens use a readable, vertically scrolling layout.
+Use the camera icon in the bottom-right corner of the homepage or the top-right of the presentation controls to enter screenshot mode. The slide retains its project title and Benny Cheung attribution. In a presentation, **S** toggles screenshot mode. Press **Escape** or double-tap the slide on a touch screen to restore the controls. Select **Exit** to close the presentation. Home and End jump to the first and last slide. Narrow mobile screens use a readable, vertically scrolling layout.
 
 In Portfolio and Websites, **Present project** opens an overview followed by detail pages. Landscape artwork gets its own page; consecutive portrait screens share a page in groups of up to three. Images remain intact. Presentation URLs preserve the project, detail page, screenshot mode and selected language.
 

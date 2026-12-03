@@ -2,6 +2,7 @@
   'use strict';
   const zh = document.documentElement.lang.startsWith('zh-Hant');
   const t = (en, tc) => zh ? tc : en;
+  const touchPointer = matchMedia('(pointer: coarse)');
   const chapters = [...document.querySelectorAll('[data-chapter]')];
   const cards = [...document.querySelectorAll('.project')];
   if (!chapters.length && !cards.length) return;
@@ -27,6 +28,17 @@
     src: `./images/${filename}.webp`, alt: t(en, tc), caption: t(en, tc), width, height
   });
   const note = (enLabel, tcLabel, en, tc) => ({label: t(enLabel, tcLabel), value: t(en, tc)});
+  const captureLabel = t('Screenshot mode', '截圖模式');
+  const captureControl = () => {
+    const control = node('button', 'capture-control');
+    control.type = 'button';
+    control.title = captureLabel;
+    control.setAttribute('aria-label', captureLabel);
+    const icon = node('span', 'capture-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    control.append(icon);
+    return control;
+  };
 
   const dialog = node('dialog', 'showcase-dialog');
   dialog.setAttribute('aria-labelledby', 'showcase-title');
@@ -46,9 +58,13 @@
   };
   const previous = button('Prev', 'Previous', '上一頁');
   const next = button('Next', 'Next', '下一頁');
-  const capture = button('Capture', 'Screenshot mode', '截圖模式');
   const close = button('Close', 'Exit', '退出');
+  const capture = captureControl();
+  capture.dataset.showcaseCapture = '';
+  capture.title = `${captureLabel} (S)`;
+  capture.setAttribute('aria-keyshortcuts', 'S');
   capture.setAttribute('aria-pressed', 'false');
+  actions.append(capture);
   toolbar.append(position, actions);
   const viewport = node('div', 'showcase-viewport');
   const fit = node('div', 'showcase-fit');
@@ -56,8 +72,8 @@
   fit.append(stage);
   viewport.append(fit);
   const hint = node('p', 'showcase-hint', t(
-    'Left / Right: change page · S: screenshot mode · Esc: exit',
-    '左右方向鍵：轉頁 · S：截圖模式 · Esc：退出'
+    'Left / Right: change page · Esc: exit',
+    '左右方向鍵：轉頁 · Esc：退出'
   ));
   const toast = node('p', 'showcase-toast');
   toast.setAttribute('role', 'status');
@@ -159,7 +175,9 @@
     clearTimeout(toastTimer);
     toast.hidden = !enabled || !announce;
     if (enabled && announce) {
-      toast.textContent = t('Press S or Esc to restore controls. Use Left / Right to change page.', '按 S 或 Esc 恢復控制列；左右方向鍵繼續轉頁。');
+      toast.textContent = touchPointer.matches
+        ? t('Double-tap the slide to restore controls.', '輕點投影片兩下可恢復控制列。')
+        : t('Press S or Esc to restore controls. Use Left / Right to change page.', '按 S 或 Esc 恢復控制列；左右方向鍵繼續轉頁。');
       toastTimer = setTimeout(() => { toast.hidden = true; }, 2000);
     }
     if (!enabled) capture.focus({preventScroll: true});
@@ -172,12 +190,14 @@
     trigger = source || document.activeElement;
     dialog.showModal();
     render(Math.max(0, index));
-    setCapture(capturing, Boolean(source?.matches('[data-capture-start]')));
+    if (capturing) setCapture(true, touchPointer.matches || Boolean(source?.matches('[data-capture-start]')));
+    else (next.disabled ? close : next).focus({preventScroll: true});
   }
 
   function finish() {
     clearTimeout(toastTimer);
     dialog.classList.remove('is-capturing');
+    capture.setAttribute('aria-pressed', 'false');
     toast.hidden = true;
     const url = new URL(location.href);
     for (const key of ['present', 'slide', 'capture']) url.searchParams.delete(key);
@@ -197,6 +217,9 @@
     if (!dialog.classList.contains('is-capturing')) return;
     event.preventDefault();
     setCapture(false);
+  });
+  stage.addEventListener('dblclick', () => {
+    if (touchPointer.matches && dialog.classList.contains('is-capturing')) setCapture(false);
   });
   dialog.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -329,10 +352,11 @@
     const deck = mainSlides();
     const start = document.querySelector('[data-present]');
     start?.addEventListener('click', event => { event.preventDefault(); open(deck, 0, start); });
-    const screenshot = node('button', 'deck-button deck-text-link', t('Screenshot mode', '截圖模式'));
-    screenshot.type = 'button';
+    const screenshot = captureControl();
     screenshot.dataset.captureStart = '';
-    start?.parentElement.append(screenshot);
+    const corner = node('footer', 'capture-corner');
+    corner.append(screenshot);
+    document.querySelector('main.presentation').after(corner);
     screenshot.addEventListener('click', () => open(deck, 0, screenshot, true));
     if (params.get('present') === '1') {
       const index = deck.findIndex(slide => requestedKey ? slide.key === requestedKey : slide.id === fragment);
