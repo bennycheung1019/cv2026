@@ -94,6 +94,11 @@ next.addEventListener('click', () => goToChapter(current + 1));
 exit.addEventListener('click', exitPresentation);
 window.addEventListener('scroll', requestScan, {passive: true});
 window.addEventListener('resize', requestScan);
+window.addEventListener('hashchange', () => {
+  if (controls.hidden) return;
+  const index = chapters.findIndex(chapter => chapter.id === window.location.hash.slice(1));
+  if (index !== -1) goToChapter(index);
+});
 document.addEventListener('keydown', event => {
   if (controls.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'Escape') {

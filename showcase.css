@@ -1,0 +1,187 @@
+.showcase-launch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  margin: .85rem 0 .25rem;
+  padding: .45rem .85rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #92928c;
+  font: 600 .875rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.showcase-launch:hover { color: #fff; background: var(--ink); }
+.deck-actions button.deck-button { color: inherit; background: transparent; font-family: var(--sans); cursor: pointer; }
+.showcase-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #f5f5f3;
+  background: #252525;
+  font-family: var(--sans);
+}
+.showcase-dialog[open] { display: flex; flex-direction: column; }
+.showcase-dialog::backdrop { background: #252525; }
+body:has(.showcase-dialog[open]) { overflow: hidden; }
+.showcase-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  min-height: 4.25rem;
+  padding: .65rem clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid #ffffff30;
+}
+.showcase-position { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; font-size: .875rem; }
+.showcase-position span:first-child { color: #bcbcb6; font-variant-numeric: tabular-nums; }
+.showcase-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.showcase-actions button {
+  min-height: 2.5rem;
+  padding: .4rem .75rem;
+  border: 1px solid #ffffff65;
+  color: inherit;
+  background: transparent;
+  font: 600 .875rem/1.3 var(--sans);
+  cursor: pointer;
+}
+.showcase-actions button:hover:not(:disabled) { color: #171717; background: #f5f5f3; }
+.showcase-actions button:disabled { opacity: .4; cursor: default; }
+.showcase-actions [data-showcase-capture] { color: #171717; background: #f5f5f3; border-color: #f5f5f3; }
+.showcase-actions [data-showcase-close] { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.showcase-viewport {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+.showcase-fit { position: relative; flex: 0 0 auto; }
+.showcase-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 18px;
+  width: 1280px;
+  height: 720px;
+  padding: 34px 48px 24px;
+  color: #171717;
+  background: #f5f5f3;
+  transform-origin: top left;
+  box-shadow: 0 12px 50px #0003;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.showcase-stage.is-dark { color: #f5f5f3; background: #191919; }
+.showcase-heading { text-align: center; }
+.showcase-label { margin: 0 0 8px; color: #62625c; font-size: 15px; font-weight: 650; letter-spacing: .09em; line-height: 1.35; }
+.is-dark .showcase-label { color: #c7c7c0; }
+.showcase-title { max-width: 1080px; margin: 0 auto; font-size: 49px; font-weight: 500; letter-spacing: -.045em; line-height: 1.1; text-wrap: balance; }
+.showcase-title.is-long { font-size: 40px; }
+:lang(zh-Hant) .showcase-title { letter-spacing: -.025em; line-height: 1.2; }
+.showcase-media { display: flex; min-height: 0; min-width: 0; align-items: stretch; justify-content: center; gap: 22px; }
+.showcase-media figure { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.showcase-media figure img { flex: 1 1 0; width: 100%; min-height: 0; min-width: 0; height: 0; object-fit: contain; }
+.showcase-media figcaption { flex: 0 0 auto; max-width: 100%; color: #62625c; font-size: 16px; line-height: 1.35; text-align: center; text-wrap: balance; }
+.is-dark .showcase-media figcaption { color: #c7c7c0; }
+.showcase-notes { display: grid; grid-template-columns: repeat(var(--note-count, 3), minmax(0, 1fr)); gap: 26px; margin: 0; }
+.showcase-notes > div { min-width: 0; padding-top: 13px; border-top: 1px solid #adada6; }
+.showcase-notes dt { margin-bottom: 5px; color: #62625c; font-size: 15px; font-weight: 650; line-height: 1.3; }
+.showcase-notes dd { font-size: 21px; line-height: 1.4; text-wrap: pretty; }
+.is-dark .showcase-notes > div { border-color: #5d5d57; }
+.is-dark .showcase-notes dt { color: #c7c7c0; }
+.showcase-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-top: 11px; border-top: 1px solid #bdbdb5; color: #62625c; font-size: 14px; line-height: 1.3; }
+.is-dark .showcase-footer { border-color: #5d5d57; color: #c7c7c0; }
+.showcase-footer strong { color: inherit; font-weight: 650; }
+.showcase-hint { flex: 0 0 auto; margin: 0; padding: 0 1rem .75rem; color: #c7c7c0; font-size: .875rem; text-align: center; }
+.showcase-toast { position: fixed; z-index: 2; left: 50%; bottom: 1.25rem; max-width: calc(100% - 2rem); transform: translateX(-50%); padding: .65rem 1rem; background: #171717; color: #fff; font-size: .875rem; text-align: center; box-shadow: 0 2px 15px #0003; }
+.showcase-dialog.is-capturing .showcase-toolbar,
+.showcase-dialog.is-capturing .showcase-hint { display: none; }
+.showcase-dialog.is-capturing .showcase-viewport { padding: 0; }
+.showcase-dialog.is-capturing .showcase-stage { box-shadow: none; }
+.showcase-career { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 64px; width: 100%; }
+.showcase-career .career-metrics { gap: 28px; }
+.showcase-career .career-metrics dd { font-size: 92px; }
+.showcase-career .career-metrics dt { font-size: 20px; }
+.showcase-career .career-line li { grid-template-columns: 130px 1fr; gap: 12px; padding-block: 22px; }
+.showcase-career .career-line li > span,
+.showcase-career .career-line p { font-size: 18px; line-height: 1.4; }
+.showcase-career .career-line h3 { font-size: 25px; }
+.showcase-contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; width: 100%; }
+.showcase-contact > p { font-size: 31px; line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
+.showcase-contact dl > div { padding: 18px 0; border-top: 1px solid #5d5d57; }
+.showcase-contact dt { font-size: 16px; color: #c7c7c0; margin-bottom: 7px; }
+.showcase-contact dd { font-size: 23px; line-height: 1.4; }
+.showcase-contact a { font-size: 22px; }
+.showcase-leadership { display: flex; align-items: center; justify-content: center; width: 100%; }
+.showcase-leadership .team-chart { width: 700px; margin: 0; }
+.showcase-leadership .team-chart > figcaption { display: none; }
+.showcase-leadership .team-node { font-size: 23px; padding: 13px 22px; }
+.showcase-leadership .team-lead { width: 320px; }
+.showcase-leadership .team-lead span { font-size: 19px; }
+.showcase-leadership .team-member { font-size: 21px; }
+.showcase-leadership .team-size { font-size: 34px; }
+.showcase-workflow { display: flex; align-items: center; width: 100%; }
+.showcase-workflow .management-flow { width: 100%; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+.showcase-workflow .management-flow li { display: grid; grid-template-columns: 325px 1fr; gap: 3px 24px; align-content: center; padding: 12px 24px; }
+.showcase-workflow .management-flow li:not(:last-child)::after {
+  top: calc(100% + 5px);
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+.showcase-workflow .management-flow h3 { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: 23px; }
+.showcase-workflow .management-flow p { grid-column: 2; margin: 0; font-size: 18px; line-height: 1.3; }
+.showcase-workflow .management-flow .management-partner { padding: 0; border: 0; font-size: 16px; }
+.showcase-philosophy { display: flex; align-items: center; justify-content: center; width: 100%; }
+.showcase-philosophy p { max-width: 950px; font-size: 55px; line-height: 1.18; letter-spacing: -.035em; text-align: center; text-wrap: balance; }
+.showcase-philosophy strong { font-weight: 500; }
+/* Keep the browsing workflow compact as well as the presentation version. */
+@media (max-width: 640px) {
+  .showcase-toolbar { align-items: flex-start; padding: .6rem .75rem; }
+  .showcase-actions { gap: .3rem; }
+  .showcase-actions button { padding-inline: .55rem; }
+  .showcase-viewport { overflow-y: auto; align-items: flex-start; padding: .75rem; }
+  .showcase-fit { width: 100% !important; height: auto !important; }
+  .showcase-stage { position: relative; width: 100%; height: auto; min-height: 30rem; padding: 1.5rem 1.1rem 1rem; gap: 1.25rem; transform: none !important; grid-template-rows: auto auto auto auto; }
+  .showcase-title, .showcase-title.is-long { font-size: 1.85rem; }
+  .showcase-label { font-size: .875rem; }
+  .showcase-media { min-height: 12rem; gap: .65rem; }
+  .showcase-media figure img { flex: 0 1 auto; height: auto; max-height: 21rem; }
+  .showcase-media figcaption { font-size: .875rem; }
+  .showcase-notes { grid-template-columns: 1fr; gap: .8rem; }
+  .showcase-notes > div { padding-top: .65rem; }
+  .showcase-notes dt { font-size: .875rem; }
+  .showcase-notes dd { font-size: 1rem; }
+  .showcase-footer { gap: .75rem; font-size: .8125rem; }
+  .showcase-career, .showcase-contact { grid-template-columns: 1fr; gap: 1.5rem; }
+  .showcase-career .career-metrics dd { font-size: 3.5rem; }
+  .showcase-career .career-metrics dt,
+  .showcase-career .career-line h3 { font-size: 1.1rem; }
+  .showcase-career .career-line li { grid-template-columns: 5.5rem 1fr; gap: .65rem; padding-block: .9rem; }
+  .showcase-career .career-line li > span, .showcase-career .career-line p { font-size: 1rem; }
+  .showcase-contact > p { font-size: 1.35rem; }
+  .showcase-contact dd, .showcase-contact a { font-size: 1rem; }
+  .showcase-leadership .team-chart { width: 100%; }
+  .showcase-leadership .team-node { padding: .6rem; font-size: 1rem; }
+  .showcase-leadership .team-lead { width: 100%; max-width: 14rem; }
+  .showcase-leadership .team-lead span, .showcase-leadership .team-member { font-size: 1rem; }
+  .showcase-leadership .team-size { font-size: 1.6rem; }
+  .showcase-workflow .management-flow li { grid-template-columns: 1fr; padding: .85rem; gap: .5rem; }
+  .showcase-workflow .management-flow h3 { grid-row: auto; font-size: 1.1rem; }
+  .showcase-workflow .management-flow p { grid-column: 1; font-size: 1rem; }
+  .showcase-workflow .management-flow .management-partner { font-size: 1rem; }
+  .showcase-philosophy p { font-size: 1.9rem; }
+}
+@media print { .showcase-dialog { display: none !important; } }
